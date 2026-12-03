@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMENA — Tu bienestar, nuestra prioridad | Prototipo Interactivo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior de presentación del prototipo (colapsable) -->
+  <aside id="prototypeBar" class="proto-bar" aria-label="Navegación del prototipo">
+    <div class="proto-bar-top">
+      <div class="proto-brand">
+        <span class="proto-badge">Prototipo Interactivo</span>
+        <span id="protoCurrentTitle" class="proto-current">1. Inicio</span>
+      </div>
+
+      <div class="proto-controls">
+        <div class="proto-view-switch" role="group" aria-label="Modo de visualización">
+          <button type="button" id="btnViewDesktop" class="proto-chip is-active" data-view="desktop" title="Vista adaptable en computadora">
+            <span aria-hidden="true">💻</span> Escritorio
+          </button>
+          <button type="button" id="btnViewMobile" class="proto-chip" data-view="mobile" title="Simular vista celular">
+            <span aria-hidden="true">📱</span> Celular
+          </button>
+        </div>
+
+        <div class="proto-step-arrows">
+          <button type="button" id="btnPrevScreen" class="proto-btn" title="Pantalla anterior">← Anterior</button>
+          <button type="button" id="btnNextScreen" class="proto-btn proto-btn-primary" title="Siguiente pantalla del recorrido">Siguiente →</button>
+        </div>
+
+        <button type="button" id="btnResetDemo" class="proto-btn proto-btn-ghost" title="Reiniciar datos de demostración">Reiniciar</button>
+        <button type="button" id="btnToggleProtoBar" class="proto-btn proto-btn-ghost" title="Ocultar barra de prototipo">Ocultar</button>
+      </div>
+    </div>
+
+    <nav id="protoScreenStrip" class="proto-strip" aria-label="Las 10 pantallas principales"></nav>
+  </aside>
+
+  <!-- Botón flotante para volver a mostrar la barra si se ocultó -->
+  <button type="button" id="btnShowProtoBar" class="proto-restore-btn hidden" aria-label="Mostrar barra del prototipo">
+    ☰ Recorrido (10 pantallas)
+  </button>
+
+  <!-- Contenedor principal que permite alternar entre Escritorio adaptable y Marco Celular -->
+  <div id="viewportStage" class="viewport-stage">
+    <div id="deviceShell" class="device-shell">
+      <!-- Barra de estado decorativa visible únicamente en modo simulación celular -->
+      <div class="mobile-statusbar" aria-hidden="true">
+        <span>9:41</span>
+        <div class="mobile-notch"></div>
+        <span>5G · 100%</span>
+      </div>
+
+      <!-- Aplicación Web Responsiva de LUMENA -->
+      <div id="appShell" class="app-shell">
+        <!-- Encabezado principal (Desktop + Mobile Header) -->
+        <header class="app-header">
+          <div class="app-header-inner">
+            <button type="button" class="brand-lockup" data-nav="inicio" aria-label="Ir al inicio de LUMENA">
+              <span id="headerLogo" class="brand-logo-svg"></span>
+              <span class="brand-text-wrap">
+                <span class="brand-name">LUMENA</span>
+                <span class="brand-sub">Tu bienestar, nuestra prioridad</span>
+              </span>
+            </button>
+
+            <nav class="desktop-nav" aria-label="Navegación principal">
+              <button type="button" class="nav-link" data-nav="inicio">Inicio</button>
+              <button type="button" class="nav-link" data-nav="servicios">Servicios</button>
+              <button type="button" class="nav-link" data-nav="plan">Mi plan</button>
+              <button type="button" class="nav-link" data-nav="seguimiento">Seguimiento</button>
+              <button type="button" class="nav-link" data-nav="talleres">Talleres</button>
+              <button type="button" class="nav-link" data-nav="membresias">Membresías</button>
+              <button type="button" class="nav-link" data-nav="ayuda">Ayuda</button>
+            </nav>
+
+            <div class="header-actions">
+              <button type="button" id="btnHeaderAuth" class="btn-outline-sm" data-nav="registro">Iniciar sesión</button>
+              <button type="button" class="btn-primary-sm" data-nav="reserva">Agendar cita</button>
+              <button type="button" id="btnMobileDrawer" class="btn-icon-only mobile-only-btn" aria-label="Abrir menú completo">
+                ☰
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Contenido dinámico de la pantalla activa -->
+        <main id="screenRoot" class="screen-root" tabindex="-1"></main>
+
+        <!-- Pie de página institucional (visible en escritorio / al final del contenido) -->
+        <footer class="app-footer">
+          <div class="app-footer-inner">
+            <div class="footer-col">
+              <div class="footer-brand">
+                <span id="footerLogo" class="brand-logo-sm"></span>
+                <strong>LUMENA</strong>
+              </div>
+              <p class="footer-note">
+                Acompañamiento psicológico cercano, ético y confidencial. Esta plataforma facilita la orientación y gestión de tu proceso, sin realizar diagnósticos automáticos ni reemplazar la evaluación de un profesional.
+              </p>
+            </div>
+            <div class="footer-links">
+              <button type="button" class="link-btn" data-nav="servicios">Servicios y equipo</button>
+              <button type="button" class="link-btn" data-nav="evaluacion">Evaluación inicial</button>
+              <button type="button" class="link-btn" data-nav="membresias">Membresías</button>
+              <button type="button" class="link-btn" data-nav="ayuda">Ayuda urgente y contacto</button>
+              <button type="button" class="link-btn" id="btnFooterPrivacy">Aviso de privacidad</button>
+            </div>
+          </div>
+        </footer>
+
+        <!-- Barra de navegación inferior para celulares / vista móvil -->
+        <nav class="mobile-bottom-nav" aria-label="Navegación móvil">
+          <button type="button" class="bottom-nav-item" data-nav="inicio">
+            <span class="bottom-nav-icon" aria-hidden="true">🏠</span>
+            <span>Inicio</span>
+          </button>
+          <button type="button" class="bottom-nav-item" data-nav="plan">
+            <span class="bottom-nav-icon" aria-hidden="true">💜</span>
+            <span>Mi plan</span>
+          </button>
+          <button type="button" class="bottom-nav-item" data-nav="servicios">
+            <span class="bottom-nav-icon" aria-hidden="true">🪷</span>
+            <span>Servicios</span>
+          </button>
+          <button type="button" class="bottom-nav-item" data-nav="talleres">
+            <span class="bottom-nav-icon" aria-hidden="true">📅</span>
+            <span>Talleres</span>
+          </button>
+          <button type="button" class="bottom-nav-item" data-nav="ayuda">
+            <span class="bottom-nav-icon" aria-hidden="true">💬</span>
+            <span>Ayuda</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menú móvil desplegable con las 10 secciones -->
+  <div id="mobileDrawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú completo de LUMENA">
+      <div class="drawer-header">
+        <strong>Explorar LUMENA</strong>
+        <button type="button" id="btnCloseDrawer" class="btn-icon-only" aria-label="Cerrar menú">✕</button>
+      </div>
+      <div id="drawerMenuLinks" class="drawer-links"></div>
+    </div>
+  </div>
+
+  <!-- Modal reutilizable (Política de privacidad, Perfiles, Respiración, Confirmaciones) -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Información</h2>
+        <button type="button" id="btnCloseModal" class="btn-icon-only" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor de notificaciones toast -->
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+
+  <script defer src="illustrations.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
